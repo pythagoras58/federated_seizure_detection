@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\caption{Window-level calibration on labelled test windows (true prevalence): ECE (15 bins) / Brier score. Laplace is available only for the precision-weighted rules.}
+\label{tab:calib}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llccc}
+\toprule
+Model & Estimator & Clean & $\sim$26\% & $\sim$80\% \\
+\midrule
+FedAvg & Plain & 0.018 / 0.0098 & 0.018 / 0.0094 & 0.016 / 0.0077 \\
+ & Temp.\ scaling & 0.016 / 0.0097 & 0.015 / 0.0093 & 0.013 / 0.0076 \\
+ & Ensemble (3) & 0.018 / \textbf{0.0075} & 0.018 / \textbf{0.0072} & 0.016 / \textbf{0.0058} \\
+\midrule
+B6 & Plain & 0.040 / 0.0203 & 0.039 / 0.0196 & 0.035 / 0.0162 \\
+ & Temp.\ scaling & 0.031 / 0.0185 & 0.030 / 0.0179 & 0.027 / 0.0150 \\
+ & Laplace & 0.054 / 0.0232 & 0.054 / 0.0225 & 0.049 / 0.0191 \\
+ & Ensemble (3) & 0.040 / 0.0120 & 0.039 / 0.0116 & 0.035 / 0.0098 \\
+\midrule
+QTLA & Plain & 0.074 / 0.0440 & 0.078 / 0.0464 & 0.088 / 0.0519 \\
+ & Temp.\ scaling & 0.070 / 0.0371 & 0.073 / 0.0392 & 0.081 / 0.0435 \\
+ & Laplace & 0.125 / 0.0516 & 0.129 / 0.0536 & 0.137 / 0.0572 \\
+ & Ensemble (3) & 0.074 / 0.0257 & 0.078 / 0.0268 & 0.088 / 0.0287 \\
+\bottomrule
+\end{tabular}
+\end{table}

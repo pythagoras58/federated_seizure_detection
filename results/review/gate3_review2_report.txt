@@ -1,0 +1,137 @@
+Gate 3 review analyses (secondary, added 9 Dec 2026 after the internal review)
+method fisher, 18 runs; counts of seizures are summed over the 3 seeds
+
+artifact replay check art30: max |replayed - stored art_frac| = 0.00e+00 (OK)
+artifact replay check art160: max |replayed - stored art_frac| = 0.00e+00 (OK)
+artifact replay check heldout30: max |replayed - stored art_frac| = 0.00e+00 (OK)
+
+1-2. Arms (FA/24h of total time; FA/24h of ungated time; seizures summed over seeds)
+cond      arm        sens  FA/24h  median  FA/24h ungated  % gated  sz mostly gated  sz lost  n sz
+clean     none      0.564   46.62   12.75           46.62      0.0                0        0   546
+clean     q         0.564   43.48   12.75           51.68     16.3                0        0   546
+clean     hard      0.538   44.98   11.26           47.27      6.5               48       14   546
+clean     hard_m    0.511   43.37   10.18           51.01     16.3               93       29   546
+
+art30     none      0.553   57.56   18.00           57.56      0.0                0        0   546
+art30     q         0.540   48.41   14.76           70.90     32.0               42        7   546
+art30     hard      0.537   56.28   16.11           59.89      7.9               42        9   546
+art30     hard_m    0.394   49.38   11.61           71.72     32.0              291       87   546
+
+art160    none      0.524   77.47   28.11           77.47      0.0                0        0   546
+art160    q         0.471   43.23    8.27          165.11     72.3              342       29   546
+art160    hard      0.504   75.74   24.72           83.92     11.4               48       11   546
+art160    hard_m    0.071   39.77    4.83          150.58     72.4              468      247   546
+
+heldout30 none      0.614  107.42   99.55          107.42      0.0                0        0   546
+heldout30 q         0.614  102.66   99.55          121.48     15.5                3        0   546
+heldout30 hard      0.599  106.25   99.55          111.36      5.7               42        8   546
+heldout30 hard_m    0.568  102.26   96.97          119.65     15.5               81       25   546
+
+Per test patient, one-sided Wilcoxon on FA/24h (total time):
+  clean      q vs none   : 43.48 vs 46.62, q lower in 12/22, p = 0.0011
+  clean      q vs hard   : 43.48 vs 44.98, q lower in 8/22, p = 0.2346
+  clean      q vs hard_m : 43.48 vs 43.37, q lower in 5/22, p = 0.8566
+  art30      q vs none   : 48.41 vs 57.56, q lower in 21/22, p = 0.0000
+  art30      q vs hard   : 48.41 vs 56.28, q lower in 21/22, p = 0.0000
+  art30      q vs hard_m : 48.41 vs 49.38, q lower in 11/22, p = 0.1953
+  art160     q vs none   : 43.23 vs 77.47, q lower in 22/22, p = 0.0000
+  art160     q vs hard   : 43.23 vs 75.74, q lower in 22/22, p = 0.0000
+  art160     q vs hard_m : 43.23 vs 39.77, q lower in 2/22, p = 0.9996
+  heldout30  q vs none   : 102.66 vs 107.42, q lower in 13/22, p = 0.0007
+  heldout30  q vs hard   : 102.66 vs 106.25, q lower in 11/22, p = 0.0965
+  heldout30  q vs hard_m : 102.66 vs 102.26, q lower in 4/22, p = 0.8088
+
+4. Patient bootstrap (2000 draws), 95% intervals, arm minus no gating
+  clean     q        dFA/24h   -3.15 [-6.10, -0.97]   dSens +0.000 [+0.000, +0.000]
+  clean     hard     dFA/24h   -1.64 [-3.23, -0.44]   dSens -0.026 [-0.080, +0.000]
+  clean     hard_m   dFA/24h   -3.25 [-6.65, -1.04]   dSens -0.053 [-0.143, +0.000]
+  art30     q        dFA/24h   -9.15 [-13.40, -5.40]   dSens -0.013 [-0.026, -0.003]
+  art30     hard     dFA/24h   -1.28 [-2.73, -0.28]   dSens -0.016 [-0.049, +0.000]
+  art30     hard_m   dFA/24h   -8.18 [-12.31, -4.87]   dSens -0.159 [-0.300, -0.070]
+  art160    q        dFA/24h  -34.24 [-47.73, -21.70]   dSens -0.053 [-0.101, -0.016]
+  art160    hard     dFA/24h   -1.73 [-2.84, -0.84]   dSens -0.020 [-0.060, +0.000]
+  art160    hard_m   dFA/24h  -37.70 [-51.20, -25.26]   dSens -0.452 [-0.691, -0.265]
+  heldout30 q        dFA/24h   -4.76 [-9.54, -0.98]   dSens +0.000 [+0.000, +0.000]
+  heldout30 hard     dFA/24h   -1.17 [-2.46, -0.35]   dSens -0.015 [-0.043, +0.000]
+  heldout30 hard_m   dFA/24h   -5.16 [-11.77, -0.88]   dSens -0.046 [-0.120, -0.004]
+
+3. Per artifact type (windows dominated by the type; false alarms attributed by the 10 s before each alarm)
+art30: type     % windows  % gated q  % gated hard    FA/24h none       FA/24h q    FA/24h hard  FA/24h hard_m
+       clean         73.9       18.1           6.0          39.68          31.20          37.74          30.17
+       noise          4.3       63.1           6.1           3.41           2.25           3.31           2.75
+       emg            4.4       82.5           7.1           2.37           1.73           2.30           1.84
+       line           4.4       99.9           6.4           2.54           1.66           2.40           2.07
+       pop            4.4       25.9           7.0           2.95           2.22           2.74           2.52
+       flat           4.4       58.7          45.3           3.55           2.45           3.24           2.65
+       drift          4.4       96.5           8.2           7.35           7.71           7.30           7.20
+   (FA/24h by type = attributed alarms per 24 h of test recording, pooled over 18 runs)
+art160: type     % windows  % gated q  % gated hard    FA/24h none       FA/24h q    FA/24h hard  FA/24h hard_m
+        clean         19.4       24.8           4.3           8.24           5.77           7.96           4.53
+        noise         13.4       78.5           4.5          11.31           5.41          10.94           5.38
+        emg           13.5       90.3           7.7           9.68           3.96           9.36           3.62
+        line          13.4       99.9           5.3          10.36           4.13           9.86           5.09
+        pop           13.5       58.1           8.8          10.95           6.27          10.52           5.30
+        flat          13.5       78.4          44.2          12.46           6.03          11.75           5.43
+        drift         13.4       97.7           8.1          17.82           9.92          17.59           8.38
+   (FA/24h by type = attributed alarms per 24 h of test recording, pooled over 18 runs)
+heldout30: type     % windows  % gated q  % gated hard    FA/24h none       FA/24h q    FA/24h hard  FA/24h hard_m
+           clean         73.9       16.2           5.6          51.05          45.11          48.78          43.73
+           slow           6.5       10.0           6.0          36.02          35.07          36.15          35.87
+           emglo          6.5       13.7           6.6          15.57          14.53          15.47          12.99
+           blink          6.6       15.2           5.8           5.57           5.19           5.47           4.67
+           ecg            6.5       15.1           5.8           7.10           6.19           6.89           6.11
+   (FA/24h by type = attributed alarms per 24 h of test recording, pooled over 18 runs)
+
+5. Extended arms (second review): hard_f = flat/amplitude OR mains/high-frequency indicator at its upper breakpoint; u_m = uncertainty gate matched to q's rejected fraction
+cond      arm        sens  FA/24h  median  FA/24h ungated  % gated  sz lost  n sz
+clean     hard_f    0.531   43.70   11.26           49.38     13.7       18   546
+clean     u_m       0.520   43.55    9.15           50.76     16.3       24   546
+art30     hard_f    0.520   53.54   15.38           64.94     20.6       18   546
+art30     u_m       0.440   48.92    8.83           70.36     32.0       62   546
+art160    hard_f    0.478   68.70   20.80          114.95     43.5       25   546
+art160    u_m       0.304   39.09    5.32          145.40     72.3      120   546
+heldout30 hard_f    0.593  102.85   99.55          116.48     12.6       11   546
+heldout30 u_m       n/a (no Laplace samples for this condition)
+Per test patient, one-sided Wilcoxon on FA/24h; bootstrap 95% interval of arm minus no gating:
+  clean      q vs hard_f : 43.48 vs 43.70, q lower in 5/22, p = 0.8828;  hard_f dFA/24h -2.93 [-5.65, -1.04], dSens -0.033 [-0.097, +0.000]
+  clean      q vs u_m    : 43.48 vs 43.55, q lower in 7/22, p = 0.6218;  u_m dFA/24h -3.07 [-7.01, -0.56], dSens -0.044 [-0.068, -0.019]
+  art30      q vs hard_f : 48.41 vs 53.54, q lower in 20/22, p = 0.0000;  hard_f dFA/24h -4.03 [-7.57, -1.39], dSens -0.033 [-0.082, -0.004]
+  art30      q vs u_m    : 48.41 vs 48.92, q lower in 8/22, p = 0.5954;  u_m dFA/24h -8.65 [-13.49, -4.98], dSens -0.114 [-0.173, -0.067]
+  art160     q vs hard_f : 43.23 vs 68.70, q lower in 21/22, p = 0.0000;  hard_f dFA/24h -8.77 [-12.93, -4.98], dSens -0.046 [-0.096, -0.012]
+  art160     q vs u_m    : 43.23 vs 39.09, q lower in 5/22, p = 0.9980;  u_m dFA/24h -38.38 [-53.06, -24.22], dSens -0.220 [-0.349, -0.121]
+  heldout30  q vs hard_f : 102.66 vs 102.85, q lower in 8/22, p = 0.6020;  hard_f dFA/24h -4.57 [-9.74, -0.78], dSens -0.020 [-0.058, +0.000]
+  % windows gated by hard_f, art30: clean 13.8, noise 18.3, emg 33.5, line 99.0, pop 17.5, flat 52.2, drift 17.4
+  % windows gated by hard_f, art160: clean 14.5, noise 31.9, emg 44.4, line 98.9, pop 33.5, flat 61.9, drift 32.5
+  % windows gated by hard_f, heldout30: clean 12.8, slow 11.2, emglo 11.5, blink 12.6, ecg 12.3
+
+6. Chance-level event sensitivity (seizures circularly shifted, 10 offsets per recording and run, >= 600 s from the ends)
+  clean     none   observed 0.564   chance 0.114   (shifted seizures kept 5346 of 5460)
+  clean     q      observed 0.564   chance 0.101   (shifted seizures kept 5323 of 5460)
+  art30     none   observed 0.553   chance 0.128   (shifted seizures kept 5341 of 5460)
+  art30     q      observed 0.540   chance 0.115   (shifted seizures kept 5357 of 5460)
+  art160    none   observed 0.524   chance 0.173   (shifted seizures kept 5343 of 5460)
+  art160    q      observed 0.471   chance 0.086   (shifted seizures kept 5332 of 5460)
+  heldout30 none   observed 0.614   chance 0.234   (shifted seizures kept 5333 of 5460)
+  heldout30 q      observed 0.614   chance 0.234   (shifted seizures kept 5340 of 5460)
+
+7. FA/24h at fixed pooled sensitivity (common threshold sweep 0.05..0.95 step 0.05, linear interpolation; mean over patients of the seed-mean); q minus none, patient bootstrap 95%
+  clean      none  pooled sensitivity range over the sweep: 0.333-0.850
+  clean      q     pooled sensitivity range over the sweep: 0.332-0.850
+  clean      sens 0.4: none   11.63  q   11.23  diff   -0.40 [-1.28, -0.01] (1452 finite draws)
+  clean      sens 0.5: none   18.06  q   17.48  diff   -0.58 [-1.64, -0.03] (1866 finite draws)
+  clean      sens 0.6: none   29.04  q   28.31  diff   -0.72 [-3.14, -0.03] (1988 finite draws)
+  art30      none  pooled sensitivity range over the sweep: 0.317-0.842
+  art30      q     pooled sensitivity range over the sweep: 0.311-0.835
+  art30      sens 0.4: none   13.72  q   11.30  diff   -2.42 [-4.20, -0.76] (1579 finite draws)
+  art30      sens 0.5: none   23.97  q   21.41  diff   -2.56 [-4.94, -0.40] (1918 finite draws)
+  art30      sens 0.6: none   39.18  q   36.13  diff   -3.05 [-6.61, +2.69] (1991 finite draws)
+  art160     none  pooled sensitivity range over the sweep: 0.271-0.833
+  art160     q     pooled sensitivity range over the sweep: 0.244-0.751
+  art160     sens 0.4: none   22.10  q   17.93  diff   -4.17 [-18.26, +1.19] (1824 finite draws)
+  art160     sens 0.5: none   48.93  q   41.88  diff   -7.05 [-22.91, +5.26] (1981 finite draws)
+  art160     sens 0.6: none   86.10  q   86.49  diff   +0.38 [-32.73, +22.47] (1984 finite draws)
+  heldout30  none  pooled sensitivity range over the sweep: 0.332-0.897
+  heldout30  q     pooled sensitivity range over the sweep: 0.332-0.897
+  heldout30  sens 0.4: none   37.33  q   35.66  diff   -1.66 [-4.36, -0.33] (1497 finite draws)
+  heldout30  sens 0.5: none   57.62  q   55.27  diff   -2.34 [-5.33, -0.31] (1890 finite draws)
+  heldout30  sens 0.6: none   86.56  q   83.90  diff   -2.66 [-6.78, -0.23] (1993 finite draws)

@@ -1,0 +1,46 @@
+Gate 3: quality gating of alarms on corrupted continuous recordings (pre-specified 7 Dec 2026)
+event params {'thr': 0.5, 'smooth': 10, 'merge_s': 90.0, 'max_s': 300.0, 'pre_s': 30.0, 'post_s': 60.0} (thr per run from validation), target val sensitivity 0.8
+
+method  cond    arm   pts   sens  FA/24h mean  median  latency s
+fedavg  art160  none   22  0.573       148.07  143.03       18.5
+fedavg  art160  q      22  0.487        70.28   45.58       22.6
+fedavg  art30   none   22  0.533        73.82   47.53       16.0
+fedavg  art30   q      22  0.520        57.88   34.01       17.6
+fedavg  clean   none   22  0.529        39.50   10.10       16.4
+fedavg  clean   q      22  0.529        37.21   10.02       16.5
+
+PRIMARY (fedavg, art30, q vs none, 22 test patients): FA/24h 73.82 -> 57.88 (lower in 22/22), one-sided Wilcoxon p = 0.0000; sensitivity 0.533 -> 0.520 (guard drop <= 0.05)  -> PASS
+
+Window-level calibration on test patients (labelled windows, true prevalence)
+method  cond    estimator      ECE   Brier
+fedavg  art160  MAP         0.0407  0.0239
+fedavg  art160  TS          0.0401  0.0237
+fedavg  art160  Ensemble    0.0407  0.0163
+fedavg  art30   MAP         0.0253  0.0144
+fedavg  art30   TS          0.0243  0.0142
+fedavg  art30   Ensemble    0.0253  0.0103
+fedavg  clean   MAP         0.0200  0.0109
+fedavg  clean   TS          0.0189  0.0109
+fedavg  clean   Ensemble    0.0200  0.0081
+
+Per-run settings (from validation, clean):
+fedavg_f0_s0: thr 0.74  tau_q 0.714  tau_u None  T 0.88
+fedavg_f0_s1: thr 0.89  tau_q 0.714  tau_u None  T 0.88
+fedavg_f0_s2: thr 0.91  tau_q 0.714  tau_u None  T 0.86
+fedavg_f1_s0: thr 0.13  tau_q 0.794  tau_u None  T 0.86
+fedavg_f1_s1: thr 0.33  tau_q 0.794  tau_u None  T 0.96
+fedavg_f1_s2: thr 0.45  tau_q 0.794  tau_u None  T 1.18
+fedavg_f2_s0: thr 0.36  tau_q 0.776  tau_u None  T 1.56
+fedavg_f2_s1: thr 0.09  tau_q 0.776  tau_u None  T 0.99
+fedavg_f2_s2: thr 0.30  tau_q 0.776  tau_u None  T 1.31
+fedavg_f3_s0: thr 0.05  tau_q 0.729  tau_u None  T 0.89
+fedavg_f3_s1: thr 0.05  tau_q 0.729  tau_u None  T 1.16
+fedavg_f3_s2: thr 0.05  tau_q 0.729  tau_u None  T 0.99
+fedavg_f4_s0: thr 0.29  tau_q 0.745  tau_u None  T 0.71
+fedavg_f4_s1: thr 0.29  tau_q 0.745  tau_u None  T 0.54
+fedavg_f4_s2: thr 0.79  tau_q 0.745  tau_u None  T 1.16
+fedavg_f5_s0: thr 0.92  tau_q 0.754  tau_u None  T 0.94
+fedavg_f5_s1: thr 0.95  tau_q 0.754  tau_u None  T 1.14
+fedavg_f5_s2: thr 0.95  tau_q 0.754  tau_u None  T 0.99
+
+Per-patient FA/24h (fedavg, art30): P01 98.1->77.1, P02 3.2->0.9, P03 69.9->45.9, P04 109.7->49.4, P05 37.3->29.1, P06 17.9->9.9, P07 14.2->11.1, P08 123.2->106.4, P09 221.5->195.5, P10 57.7->41.1, P11 19.1->13.6, P12 19.6->12.8, P13 92.8->38.5, P14 4.6->0.3, P15 212.5->179.8, P16 32.0->29.5, P17 255.2->242.6, P18 17.7->12.6, P19 16.0->11.5, P20 19.1->11.3, P22 68.4->47.7, P23 114.2->106.6

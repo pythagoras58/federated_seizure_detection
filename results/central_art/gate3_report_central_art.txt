@@ -1,0 +1,70 @@
+Copy of server output, run_central_art_all.sh, 7 Dec 2026 (pasted by user). Exploratory, added after Gate 3.
+Centralised (one pooled site), patients of the fold's 2 artifact clients loaded from s15_art30 (as in Gate 2).
+
+== 1/3 train  run log: /home/danso/tfei/data/central_art/logs/20261207-161657_gate2_main
+fedavg_f0_s0 val 0.4247 test 0.2445 (round 26)
+fedavg_f0_s1 val 0.4813 test 0.2537 (round 61)
+fedavg_f0_s2 val 0.5088 test 0.2539 (round 48)
+fedavg_f1_s0 val 0.3951 test 0.3803 (round 3)
+fedavg_f1_s1 val 0.4041 test 0.4272 (round 6)
+fedavg_f1_s2 val 0.5097 test 0.2434 (round 36)
+fedavg_f2_s0 val 0.4310 test 0.2560 (round 19)
+fedavg_f2_s1 val 0.4291 test 0.3570 (round 35)
+fedavg_f2_s2 val 0.4411 test 0.2610 (round 29)
+fedavg_f3_s0 val 0.3625 test 0.2742 (round 6)
+fedavg_f3_s1 val 0.3031 test 0.2319 (round 2)
+fedavg_f3_s2 val 0.4021 test 0.3802 (round 36)
+fedavg_f4_s0 val 0.4480 test 0.6834 (round 27)
+fedavg_f4_s1 val 0.4011 test 0.6271 (round 1)
+fedavg_f4_s2 val 0.4614 test 0.6955 (round 21)
+fedavg_f5_s0 val 0.2792 test 0.2167 (round 49)
+fedavg_f5_s1 val 0.3629 test 0.1454 (round 25)
+fedavg_f5_s2 val 0.3461 test 0.1781 (round 10)
+test AUPRC mean 0.3394, SD 0.1633 (ddof=0, computed locally from the 18 values above)
+
+== 2/3 inference  run log: /home/danso/tfei/data/continuous_central_art/logs/20261207-162255_infer_continuous (P17: 1467/1556/1466 invalid windows, as before)
+
+== 3/3 event-level report  run log: /home/danso/tfei/data/continuous_central_art/logs/20261207-170145_gate3
+method  cond    arm   pts   sens  FA/24h mean  median  latency s
+fedavg  art160  none   22  0.518        77.80   35.62       19.3
+fedavg  art160  q      22  0.482        45.73   10.29       24.2
+fedavg  art30   none   22  0.581        60.57   26.47       16.6
+fedavg  art30   q      22  0.570        51.53   13.24       17.4
+fedavg  clean   none   22  0.584        49.42   15.59       15.9
+fedavg  clean   q      22  0.584        47.06   12.08       16.0
+
+PRIMARY (fedavg, art30, q vs none, 22 test patients): FA/24h 60.57 -> 51.53 (lower in 19/22), one-sided Wilcoxon p = 0.0001; sensitivity 0.581 -> 0.570 (guard drop <= 0.05)  -> PASS
+
+method  cond    estimator      ECE   Brier
+fedavg  art160  MAP         0.0509  0.0217
+fedavg  art160  TS          0.0494  0.0219
+fedavg  art160  Ensemble    0.0509  0.0147
+fedavg  art30   MAP         0.0527  0.0247
+fedavg  art30   TS          0.0509  0.0247
+fedavg  art30   Ensemble    0.0527  0.0175
+fedavg  clean   MAP         0.0521  0.0249
+fedavg  clean   TS          0.0502  0.0249
+fedavg  clean   Ensemble    0.0521  0.0179
+
+Per-run settings (from validation, clean):
+fedavg_f0_s0: thr 0.65  tau_q 0.714  T 0.75
+fedavg_f0_s1: thr 0.79  tau_q 0.714  T 0.86
+fedavg_f0_s2: thr 0.91  tau_q 0.714  T 0.94
+fedavg_f1_s0: thr 0.21  tau_q 0.794  T 0.63
+fedavg_f1_s1: thr 0.46  tau_q 0.794  T 0.75
+fedavg_f1_s2: thr 0.56  tau_q 0.794  T 0.96
+fedavg_f2_s0: thr 0.30  tau_q 0.776  T 0.80
+fedavg_f2_s1: thr 0.35  tau_q 0.776  T 0.85
+fedavg_f2_s2: thr 0.53  tau_q 0.776  T 0.86
+fedavg_f3_s0: thr 0.09  tau_q 0.729  T 0.89
+fedavg_f3_s1: thr 0.05  tau_q 0.729  T 0.64
+fedavg_f3_s2: thr 0.41  tau_q 0.729  T 1.29
+fedavg_f4_s0: thr 0.88  tau_q 0.745  T 1.24
+fedavg_f4_s1: thr 0.46  tau_q 0.745  T 0.45
+fedavg_f4_s2: thr 0.95  tau_q 0.745  T 1.73
+fedavg_f5_s0: thr 0.95  tau_q 0.754  T 1.06
+fedavg_f5_s1: thr 0.95  tau_q 0.754  T 0.97
+fedavg_f5_s2: thr 0.95  tau_q 0.754  T 1.33
+
+Per-patient FA/24h (fedavg, art30): P01 93.6->75.1, P02 0.0->0.0, P03 16.6->12.4, P04 56.0->26.9, P05 33.8->32.4, P06 9.5->5.5, P07 11.5->11.2, P08 89.6->69.2, P09 252.5->234.4, P10 39.7->27.7, P11 10.3->7.8, P12 3.0->2.0, P13 40.5->14.1, P14 1.5->1.5, P15 210.5->190.4, P16 47.6->47.2, P17 249.8->234.2, P18 5.8->5.8, P19 2.4->1.3, P20 11.3->7.5, P22 19.1->11.6, P23 127.7->115.4
+report on server: /home/danso/tfei/data/continuous_central_art/gate3_report.txt

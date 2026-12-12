@@ -1,0 +1,25 @@
+# Copy of server ~/tfei/data/continuous_central/gate3_report.txt (pasted by user 7 Dec 2026; per-run settings omitted)
+# Training: ~/tfei/data/central/logs/20261207-151252_gate2_main (fedavg, --partition pooled, clean data, server)
+# Test AUPRC per run (f0s0..f5s2): 0.2399 0.2594 0.2539 0.2946 0.4032 0.3013 0.3370 0.3352 0.2802 0.3594 0.2423 0.3531 0.6330 0.7078 0.6904 0.3064 0.2469 0.3064
+# mean 0.3639, SD (ddof=0, as run_gate2.py) 0.147
+
+method  cond    arm   pts   sens  FA/24h mean  median  latency s
+fedavg  art160  none   22  0.654       158.61  165.82       18.9
+fedavg  art160  q      22  0.546        74.19   61.95       23.6
+fedavg  art30   none   22  0.597        85.05   66.44       13.3
+fedavg  art30   q      22  0.582        66.86   51.76       14.5
+fedavg  clean   none   22  0.592        49.82   22.52       14.6
+fedavg  clean   q      22  0.592        47.82   19.37       14.8
+
+PRIMARY (fedavg, art30, q vs none, 22 test patients): FA/24h 85.05 -> 66.86 (lower in 22/22), one-sided Wilcoxon p = 0.0000; sensitivity 0.597 -> 0.582 (guard drop <= 0.05)  -> PASS
+
+method  cond    estimator      ECE   Brier
+fedavg  art160  MAP         0.0846  0.0476
+fedavg  art160  TS          0.0841  0.0478
+fedavg  art160  Ensemble    0.0846  0.0331
+fedavg  art30   MAP         0.0615  0.0333
+fedavg  art30   TS          0.0616  0.0334
+fedavg  art30   Ensemble    0.0615  0.0231
+fedavg  clean   MAP         0.0530  0.0278
+fedavg  clean   TS          0.0535  0.0280
+fedavg  clean   Ensemble    0.0530  0.0192

@@ -1,0 +1,130 @@
+Gate 3: quality gating of alarms on corrupted continuous recordings (pre-specified 7 Dec 2026)
+event params {'thr': 0.5, 'smooth': 10, 'merge_s': 90.0, 'max_s': 300.0, 'pre_s': 30.0, 'post_s': 60.0} (thr per run from validation), target val sensitivity 0.8
+
+method  cond    arm   pts   sens  FA/24h mean  median  latency s
+fisher  art160  none   22  0.524        77.47   28.11       20.5
+fisher  art160  q      22  0.471        43.23    8.27       26.1
+fisher  art160  qu     22  0.421        40.40    6.86       31.7
+fisher  art160  u      22  0.511        74.56   25.31       25.6
+fisher  art30   none   22  0.553        57.56   18.00       16.2
+fisher  art30   q      22  0.540        48.41   14.76       17.6
+fisher  art30   qu     22  0.520        47.09   13.62       21.9
+fisher  art30   u      22  0.538        56.20   16.86       19.7
+fisher  clean   none   22  0.564        46.62   12.75       15.3
+fisher  clean   q      22  0.564        43.48   12.75       15.5
+fisher  clean   qu     22  0.551        42.52   11.92       19.9
+fisher  clean   u      22  0.551        45.56   11.92       19.5
+fedavg  art160  none   22  0.496        75.04   59.24       19.3
+fedavg  art160  q      22  0.451        39.45   20.24       23.1
+fedavg  art30   none   22  0.533        51.47   23.56       18.8
+fedavg  art30   q      22  0.520        44.14   15.40       19.6
+fedavg  clean   none   22  0.542        40.07   11.33       16.1
+fedavg  clean   q      22  0.542        37.70   11.09       16.2
+qtla    art160  none   22  0.573       104.77   44.85       16.9
+qtla    art160  q      22  0.498        56.84   12.75       22.1
+qtla    art160  qu     22  0.445        52.18   11.08       27.8
+qtla    art160  u      22  0.555       102.59   40.87       20.7
+qtla    art30   none   22  0.562        65.21   21.42       16.6
+qtla    art30   q      22  0.549        53.75   15.12       17.2
+qtla    art30   qu     22  0.535        50.91   13.60       19.9
+qtla    art30   u      22  0.551        62.47   18.20       18.9
+qtla    clean   none   22  0.575        46.46    9.38       16.0
+qtla    clean   q      22  0.575        43.65    9.38       16.2
+qtla    clean   qu     22  0.557        41.52    7.45       18.6
+qtla    clean   u      22  0.560        44.48    7.75       18.3
+
+PRIMARY (fisher, art30, q vs none, 22 test patients): FA/24h 57.56 -> 48.41 (lower in 21/22), one-sided Wilcoxon p = 0.0000; sensitivity 0.553 -> 0.540 (guard drop <= 0.05)  -> PASS
+
+Window-level calibration on test patients (labelled windows, true prevalence)
+method  cond    estimator      ECE   Brier
+fedavg  art160  MAP         0.0159  0.0077
+fedavg  art160  TS          0.0132  0.0076
+fedavg  art160  Ensemble    0.0159  0.0058
+fedavg  art30   MAP         0.0181  0.0094
+fedavg  art30   TS          0.0155  0.0093
+fedavg  art30   Ensemble    0.0181  0.0072
+fedavg  clean   MAP         0.0185  0.0098
+fedavg  clean   TS          0.0159  0.0097
+fedavg  clean   Ensemble    0.0185  0.0075
+fisher  art160  MAP         0.0347  0.0162
+fisher  art160  TS          0.0274  0.0150
+fisher  art160  Laplace     0.0493  0.0191
+fisher  art160  Ensemble    0.0347  0.0098
+fisher  art30   MAP         0.0388  0.0196
+fisher  art30   TS          0.0304  0.0179
+fisher  art30   Laplace     0.0537  0.0225
+fisher  art30   Ensemble    0.0388  0.0116
+fisher  clean   MAP         0.0396  0.0203
+fisher  clean   TS          0.0309  0.0185
+fisher  clean   Laplace     0.0545  0.0232
+fisher  clean   Ensemble    0.0396  0.0120
+qtla    art160  MAP         0.0878  0.0519
+qtla    art160  TS          0.0814  0.0435
+qtla    art160  Laplace     0.1367  0.0572
+qtla    art160  Ensemble    0.0878  0.0287
+qtla    art30   MAP         0.0778  0.0464
+qtla    art30   TS          0.0730  0.0392
+qtla    art30   Laplace     0.1289  0.0536
+qtla    art30   Ensemble    0.0778  0.0268
+qtla    clean   MAP         0.0738  0.0440
+qtla    clean   TS          0.0695  0.0371
+qtla    clean   Laplace     0.1249  0.0516
+qtla    clean   Ensemble    0.0738  0.0257
+
+Per-run settings (from validation, clean):
+fedavg_f0_s0: thr 0.69  tau_q 0.714  tau_u None  T 0.83
+fedavg_f0_s1: thr 0.50  tau_q 0.714  tau_u None  T 0.76
+fedavg_f0_s2: thr 0.87  tau_q 0.714  tau_u None  T 0.80
+fedavg_f1_s0: thr 0.11  tau_q 0.794  tau_u None  T 0.89
+fedavg_f1_s1: thr 0.13  tau_q 0.794  tau_u None  T 0.89
+fedavg_f1_s2: thr 0.35  tau_q 0.794  tau_u None  T 1.16
+fedavg_f2_s0: thr 0.19  tau_q 0.776  tau_u None  T 1.40
+fedavg_f2_s1: thr 0.27  tau_q 0.776  tau_u None  T 1.18
+fedavg_f2_s2: thr 0.06  tau_q 0.776  tau_u None  T 1.40
+fedavg_f3_s0: thr 0.05  tau_q 0.729  tau_u None  T 0.94
+fedavg_f3_s1: thr 0.05  tau_q 0.729  tau_u None  T 0.82
+fedavg_f3_s2: thr 0.05  tau_q 0.729  tau_u None  T 1.16
+fedavg_f4_s0: thr 0.28  tau_q 0.745  tau_u None  T 0.71
+fedavg_f4_s1: thr 0.27  tau_q 0.745  tau_u None  T 0.53
+fedavg_f4_s2: thr 0.08  tau_q 0.745  tau_u None  T 0.56
+fedavg_f5_s0: thr 0.95  tau_q 0.754  tau_u None  T 1.10
+fedavg_f5_s1: thr 0.95  tau_q 0.754  tau_u None  T 0.85
+fedavg_f5_s2: thr 0.95  tau_q 0.754  tau_u None  T 1.40
+fisher_f0_s0_l0.1: thr 0.66  tau_q 0.714  tau_u 0.0765  T 0.92
+fisher_f0_s1_l0.1: thr 0.65  tau_q 0.714  tau_u 0.2144  T 0.88
+fisher_f0_s2_l0.1: thr 0.84  tau_q 0.714  tau_u 0.338  T 1.02
+fisher_f1_s0_l0.1: thr 0.05  tau_q 0.794  tau_u 0.0098  T 0.72
+fisher_f1_s1_l0.1: thr 0.13  tau_q 0.794  tau_u 0.0082  T 1.06
+fisher_f1_s2_l0.1: thr 0.85  tau_q 0.794  tau_u 0.1505  T 1.08
+fisher_f2_s0_l0.1: thr 0.33  tau_q 0.776  tau_u 0.1466  T 1.18
+fisher_f2_s1_l0.1: thr 0.54  tau_q 0.776  tau_u 0.1231  T 1.06
+fisher_f2_s2_l0.1: thr 0.11  tau_q 0.776  tau_u 0.064  T 1.01
+fisher_f3_s0_l0.1: thr 0.05  tau_q 0.729  tau_u 0.0393  T 0.83
+fisher_f3_s1_l0.1: thr 0.05  tau_q 0.729  tau_u 0.0567  T 0.75
+fisher_f3_s2_l0.1: thr 0.05  tau_q 0.729  tau_u 0.099  T 0.80
+fisher_f4_s0_l0.1: thr 0.79  tau_q 0.745  tau_u 0.0992  T 0.86
+fisher_f4_s1_l0.1: thr 0.66  tau_q 0.745  tau_u 0.1293  T 0.82
+fisher_f4_s2_l0.1: thr 0.72  tau_q 0.745  tau_u 0.135  T 0.41
+fisher_f5_s0_l0.1: thr 0.95  tau_q 0.754  tau_u 0.2169  T 1.45
+fisher_f5_s1_l0.1: thr 0.94  tau_q 0.754  tau_u 0.0693  T 0.92
+fisher_f5_s2_l0.1: thr 0.93  tau_q 0.754  tau_u 0.1683  T 0.92
+qtla_f0_s0_g2_l0.01: thr 0.42  tau_q 0.714  tau_u 0.2343  T 0.85
+qtla_f0_s1_g2_l0.01: thr 0.29  tau_q 0.714  tau_u 0.0366  T 0.89
+qtla_f0_s2_g2_l0.01: thr 0.89  tau_q 0.714  tau_u 0.2891  T 1.31
+qtla_f1_s0_g2_l0.01: thr 0.11  tau_q 0.794  tau_u 0.0271  T 0.94
+qtla_f1_s1_g2_l0.01: thr 0.19  tau_q 0.794  tau_u 0.0479  T 0.94
+qtla_f1_s2_g2_l0.01: thr 0.13  tau_q 0.794  tau_u 0.0248  T 0.94
+qtla_f2_s0_g2_l0.01: thr 0.81  tau_q 0.776  tau_u 0.3227  T 0.88
+qtla_f2_s1_g2_l0.01: thr 0.70  tau_q 0.776  tau_u 0.1618  T 0.79
+qtla_f2_s2_g2_l0.01: thr 0.28  tau_q 0.776  tau_u 0.2065  T 0.97
+qtla_f3_s0_g2_l0.01: thr 0.10  tau_q 0.729  tau_u 0.1299  T 0.97
+qtla_f3_s1_g2_l0.01: thr 0.06  tau_q 0.729  tau_u 0.0575  T 1.33
+qtla_f3_s2_g2_l0.01: thr 0.94  tau_q 0.729  tau_u 0.3131  T 3.12
+qtla_f4_s0_g2_l0.01: thr 0.95  tau_q 0.745  tau_u 0.1999  T 1.24
+qtla_f4_s1_g2_l0.01: thr 0.81  tau_q 0.745  tau_u 0.1725  T 0.89
+qtla_f4_s2_g2_l0.01: thr 0.75  tau_q 0.745  tau_u 0.1144  T 0.44
+qtla_f5_s0_g2_l0.01: thr 0.93  tau_q 0.754  tau_u 0.1836  T 0.99
+qtla_f5_s1_g2_l0.01: thr 0.82  tau_q 0.754  tau_u 0.0829  T 1.01
+qtla_f5_s2_g2_l0.01: thr 0.95  tau_q 0.754  tau_u 0.1811  T 1.14
+
+Per-patient FA/24h (fisher, art30): P01 85.4->71.8, P02 0.2->0.0, P03 20.2->15.4, P04 71.9->37.2, P05 15.8->14.2, P06 10.7->5.5, P07 9.7->9.3, P08 115.2->94.4, P09 230.1->210.3, P10 41.6->32.6, P11 13.3->8.5, P12 5.1->4.7, P13 45.6->18.2, P14 0.0->0.0, P15 190.2->168.0, P16 26.9->25.7, P17 245.3->232.3, P18 8.5->7.9, P19 7.2->3.7, P20 12.5->4.9, P22 14.2->9.3, P23 97.0->91.3

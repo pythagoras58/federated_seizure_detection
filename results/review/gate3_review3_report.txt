@@ -1,0 +1,199 @@
+Gate 3 review analyses (secondary, added 9 Dec 2026 after the internal review)
+method fisher, 18 runs; counts of seizures are summed over the 3 seeds
+
+artifact replay check art30: max |replayed - stored art_frac| = 0.00e+00 (OK)
+artifact replay check art160: max |replayed - stored art_frac| = 0.00e+00 (OK)
+artifact replay check heldout30: max |replayed - stored art_frac| = 0.00e+00 (OK)
+
+1-2. Arms (FA/24h of total time; FA/24h of ungated time; seizures summed over seeds)
+cond      arm        sens  FA/24h  median  FA/24h ungated  % gated  sz mostly gated  sz lost  n sz
+clean     none      0.564   46.62   12.75           46.62      0.0                0        0   546
+clean     q         0.564   43.48   12.75           51.68     16.3                0        0   546
+clean     hard      0.538   44.98   11.26           47.27      6.5               48       14   546
+clean     hard_m    0.511   43.37   10.18           51.01     16.3               93       29   546
+
+art30     none      0.553   57.56   18.00           57.56      0.0                0        0   546
+art30     q         0.540   48.41   14.76           70.90     32.0               42        7   546
+art30     hard      0.537   56.28   16.11           59.89      7.9               42        9   546
+art30     hard_m    0.394   49.38   11.61           71.72     32.0              291       87   546
+
+art160    none      0.524   77.47   28.11           77.47      0.0                0        0   546
+art160    q         0.471   43.23    8.27          165.11     72.3              342       29   546
+art160    hard      0.504   75.74   24.72           83.92     11.4               48       11   546
+art160    hard_m    0.071   39.77    4.83          150.58     72.4              468      247   546
+
+heldout30 none      0.614  107.42   99.55          107.42      0.0                0        0   546
+heldout30 q         0.614  102.66   99.55          121.48     15.5                3        0   546
+heldout30 hard      0.599  106.25   99.55          111.36      5.7               42        8   546
+heldout30 hard_m    0.568  102.26   96.97          119.65     15.5               81       25   546
+
+Per test patient, one-sided Wilcoxon on FA/24h (total time):
+  clean      q vs none   : 43.48 vs 46.62, q lower in 12/22, p = 0.0011
+  clean      q vs hard   : 43.48 vs 44.98, q lower in 8/22, p = 0.2346
+  clean      q vs hard_m : 43.48 vs 43.37, q lower in 5/22, p = 0.8566
+  art30      q vs none   : 48.41 vs 57.56, q lower in 21/22, p = 0.0000
+  art30      q vs hard   : 48.41 vs 56.28, q lower in 21/22, p = 0.0000
+  art30      q vs hard_m : 48.41 vs 49.38, q lower in 11/22, p = 0.1953
+  art160     q vs none   : 43.23 vs 77.47, q lower in 22/22, p = 0.0000
+  art160     q vs hard   : 43.23 vs 75.74, q lower in 22/22, p = 0.0000
+  art160     q vs hard_m : 43.23 vs 39.77, q lower in 2/22, p = 0.9996
+  heldout30  q vs none   : 102.66 vs 107.42, q lower in 13/22, p = 0.0007
+  heldout30  q vs hard   : 102.66 vs 106.25, q lower in 11/22, p = 0.0965
+  heldout30  q vs hard_m : 102.66 vs 102.26, q lower in 4/22, p = 0.8088
+
+4. Patient bootstrap (2000 draws), 95% intervals, arm minus no gating
+  clean     q        dFA/24h   -3.15 [-6.10, -0.97]   dSens +0.000 [+0.000, +0.000]
+  clean     hard     dFA/24h   -1.64 [-3.23, -0.44]   dSens -0.026 [-0.080, +0.000]
+  clean     hard_m   dFA/24h   -3.25 [-6.65, -1.04]   dSens -0.053 [-0.143, +0.000]
+  art30     q        dFA/24h   -9.15 [-13.40, -5.40]   dSens -0.013 [-0.026, -0.003]
+  art30     hard     dFA/24h   -1.28 [-2.73, -0.28]   dSens -0.016 [-0.049, +0.000]
+  art30     hard_m   dFA/24h   -8.18 [-12.31, -4.87]   dSens -0.159 [-0.300, -0.070]
+  art160    q        dFA/24h  -34.24 [-47.73, -21.70]   dSens -0.053 [-0.101, -0.016]
+  art160    hard     dFA/24h   -1.73 [-2.84, -0.84]   dSens -0.020 [-0.060, +0.000]
+  art160    hard_m   dFA/24h  -37.70 [-51.20, -25.26]   dSens -0.452 [-0.691, -0.265]
+  heldout30 q        dFA/24h   -4.76 [-9.54, -0.98]   dSens +0.000 [+0.000, +0.000]
+  heldout30 hard     dFA/24h   -1.17 [-2.46, -0.35]   dSens -0.015 [-0.043, +0.000]
+  heldout30 hard_m   dFA/24h   -5.16 [-11.77, -0.88]   dSens -0.046 [-0.120, -0.004]
+
+3. Per artifact type (windows dominated by the type; false alarms attributed by the 10 s before each alarm)
+art30: type     % windows  % gated q  % gated hard    FA/24h none       FA/24h q    FA/24h hard  FA/24h hard_m
+       clean         73.9       18.1           6.0          39.68          31.20          37.74          30.17
+       noise          4.3       63.1           6.1           3.41           2.25           3.31           2.75
+       emg            4.4       82.5           7.1           2.37           1.73           2.30           1.84
+       line           4.4       99.9           6.4           2.54           1.66           2.40           2.07
+       pop            4.4       25.9           7.0           2.95           2.22           2.74           2.52
+       flat           4.4       58.7          45.3           3.55           2.45           3.24           2.65
+       drift          4.4       96.5           8.2           7.35           7.71           7.30           7.20
+   (FA/24h by type = attributed alarms per 24 h of test recording, pooled over 18 runs)
+art160: type     % windows  % gated q  % gated hard    FA/24h none       FA/24h q    FA/24h hard  FA/24h hard_m
+        clean         19.4       24.8           4.3           8.24           5.77           7.96           4.53
+        noise         13.4       78.5           4.5          11.31           5.41          10.94           5.38
+        emg           13.5       90.3           7.7           9.68           3.96           9.36           3.62
+        line          13.4       99.9           5.3          10.36           4.13           9.86           5.09
+        pop           13.5       58.1           8.8          10.95           6.27          10.52           5.30
+        flat          13.5       78.4          44.2          12.46           6.03          11.75           5.43
+        drift         13.4       97.7           8.1          17.82           9.92          17.59           8.38
+   (FA/24h by type = attributed alarms per 24 h of test recording, pooled over 18 runs)
+heldout30: type     % windows  % gated q  % gated hard    FA/24h none       FA/24h q    FA/24h hard  FA/24h hard_m
+           clean         73.9       16.2           5.6          51.05          45.11          48.78          43.73
+           slow           6.5       10.0           6.0          36.02          35.07          36.15          35.87
+           emglo          6.5       13.7           6.6          15.57          14.53          15.47          12.99
+           blink          6.6       15.2           5.8           5.57           5.19           5.47           4.67
+           ecg            6.5       15.1           5.8           7.10           6.19           6.89           6.11
+   (FA/24h by type = attributed alarms per 24 h of test recording, pooled over 18 runs)
+
+8. Eight-indicator quality score q8 (rms_z and kurt kept; same breakpoints, tau = 5th pct on clean validation)
+   check: max |q recomputed from stored indicators - stored q| = 0.00e+00 (OK)
+cond      arm      sens  FA/24h  median  % gated  sz lost
+clean     none    0.564   46.62   12.75      0.0        0
+clean     q       0.564   43.48   12.75     16.3        0
+clean     q8      0.559   43.37   12.75     15.3        3
+  clean: q vs q8 FA/24h 43.48 vs 43.37 (q lower in 2/22, p = 0.8430); dSens q8 - q -0.005 [-0.017, +0.000]
+art30     none    0.553   57.56   18.00      0.0        0
+art30     q       0.540   48.41   14.76     32.0        7
+art30     q8      0.540   49.16   14.97     29.8        7
+  art30: q vs q8 FA/24h 48.41 vs 49.16 (q lower in 16/22, p = 0.0016); dSens q8 - q +0.000 [+0.000, +0.000]
+art160    none    0.524   77.47   28.11      0.0        0
+art160    q       0.471   43.23    8.27     72.3       29
+art160    q8      0.473   46.72    9.00     69.6       28
+  art160: q vs q8 FA/24h 43.23 vs 46.72 (q lower in 18/22, p = 0.0001); dSens q8 - q +0.002 [-0.006, +0.010]
+heldout30 none    0.614  107.42   99.55      0.0        0
+heldout30 q       0.614  102.66   99.55     15.5        0
+heldout30 q8      0.610  102.91   99.68     14.4        2
+  heldout30: q vs q8 FA/24h 102.66 vs 102.91 (q lower in 6/22, p = 0.3474); dSens q8 - q -0.004 [-0.014, +0.000]
+
+9. Budget sweep: each rule rejects its worst fraction of valid windows per patient and run (FA/24h mean over patients; pooled sensitivity); q minus rule, patient bootstrap 95%
+clean:  budget      q FA    q sens     q8 FA   q8 sens    amp FA  amp sens      u FA    u sens
+          0.05     45.84     0.564     45.54     0.538     45.19     0.544     45.83     0.533
+          0.10     44.99     0.560     44.93     0.520     44.23     0.505     44.75     0.511
+          0.20     43.89     0.560     43.32     0.504     42.11     0.438     43.17     0.454
+          0.30     43.20     0.559     42.43     0.489     40.09     0.350     41.47     0.412
+          0.50     41.13     0.555     40.36     0.430     35.44     0.176     37.93     0.364
+          0.70     37.81     0.522     35.61     0.344     29.91     0.055     31.80     0.304
+   q - q8   budget 0.05: dFA   +0.31 [+0.08, +0.57]  dSens +0.026 [+0.003, +0.066]
+   q - q8   budget 0.10: dFA   +0.05 [-0.31, +0.39]  dSens +0.040 [+0.007, +0.095]
+   q - q8   budget 0.20: dFA   +0.57 [+0.10, +1.21]  dSens +0.057 [+0.015, +0.125]
+   q - q8   budget 0.30: dFA   +0.76 [+0.24, +1.37]  dSens +0.070 [+0.020, +0.154]
+   q - q8   budget 0.50: dFA   +0.77 [+0.11, +1.48]  dSens +0.125 [+0.052, +0.235]
+   q - q8   budget 0.70: dFA   +2.20 [+1.13, +3.39]  dSens +0.178 [+0.080, +0.343]
+   q - amp  budget 0.05: dFA   +0.65 [+0.17, +1.12]  dSens +0.020 [+0.003, +0.050]
+   q - amp  budget 0.10: dFA   +0.76 [-0.69, +2.08]  dSens +0.055 [+0.011, +0.130]
+   q - amp  budget 0.20: dFA   +1.78 [-0.34, +3.83]  dSens +0.123 [+0.051, +0.247]
+   q - amp  budget 0.30: dFA   +3.10 [+1.23, +5.21]  dSens +0.209 [+0.111, +0.370]
+   q - amp  budget 0.50: dFA   +5.70 [+3.32, +8.30]  dSens +0.379 [+0.240, +0.591]
+   q - amp  budget 0.70: dFA   +7.90 [+4.62, +11.43]  dSens +0.467 [+0.285, +0.717]
+   q - u    budget 0.05: dFA   +0.01 [-1.13, +0.90]  dSens +0.031 [+0.009, +0.051]
+   q - u    budget 0.10: dFA   +0.24 [-1.42, +1.53]  dSens +0.049 [+0.022, +0.072]
+   q - u    budget 0.20: dFA   +0.72 [-1.46, +2.48]  dSens +0.106 [+0.058, +0.155]
+   q - u    budget 0.30: dFA   +1.73 [-0.58, +3.84]  dSens +0.147 [+0.092, +0.211]
+   q - u    budget 0.50: dFA   +3.20 [-0.16, +6.06]  dSens +0.190 [+0.119, +0.279]
+   q - u    budget 0.70: dFA   +6.01 [+2.02, +10.60]  dSens +0.218 [+0.122, +0.354]
+art30:  budget      q FA    q sens     q8 FA   q8 sens    amp FA  amp sens      u FA    u sens
+          0.05     57.20     0.549     57.20     0.551     56.87     0.540     56.03     0.527
+          0.10     55.81     0.544     55.69     0.544     55.46     0.526     54.66     0.507
+          0.20     52.34     0.542     52.31     0.540     52.56     0.456     52.14     0.462
+          0.30     49.54     0.540     49.31     0.533     49.29     0.383     49.82     0.427
+          0.50     45.90     0.537     45.23     0.507     42.58     0.203     44.92     0.385
+          0.70     41.13     0.518     40.56     0.432     34.62     0.071     36.82     0.326
+   q - q8   budget 0.05: dFA   +0.01 [+0.00, +0.02]  dSens -0.002 [-0.004, +0.000]
+   q - q8   budget 0.10: dFA   +0.12 [-0.02, +0.32]  dSens +0.000 [+0.000, +0.000]
+   q - q8   budget 0.20: dFA   +0.03 [-0.23, +0.28]  dSens +0.002 [+0.000, +0.007]
+   q - q8   budget 0.30: dFA   +0.24 [-0.06, +0.58]  dSens +0.007 [+0.000, +0.019]
+   q - q8   budget 0.50: dFA   +0.68 [+0.19, +1.24]  dSens +0.029 [+0.004, +0.067]
+   q - q8   budget 0.70: dFA   +0.56 [-0.04, +1.35]  dSens +0.086 [+0.032, +0.184]
+   q - amp  budget 0.05: dFA   +0.33 [-0.16, +0.74]  dSens +0.009 [-0.004, +0.032]
+   q - amp  budget 0.10: dFA   +0.35 [-1.11, +1.54]  dSens +0.018 [-0.006, +0.056]
+   q - amp  budget 0.20: dFA   -0.21 [-2.41, +1.99]  dSens +0.086 [+0.030, +0.180]
+   q - amp  budget 0.30: dFA   +0.25 [-1.85, +2.43]  dSens +0.158 [+0.068, +0.306]
+   q - amp  budget 0.50: dFA   +3.33 [+0.99, +5.94]  dSens +0.333 [+0.191, +0.539]
+   q - amp  budget 0.70: dFA   +6.50 [+3.43, +9.63]  dSens +0.447 [+0.259, +0.704]
+   q - u    budget 0.05: dFA   +1.17 [+0.36, +1.90]  dSens +0.022 [+0.002, +0.039]
+   q - u    budget 0.10: dFA   +1.15 [-0.66, +2.46]  dSens +0.037 [+0.011, +0.058]
+   q - u    budget 0.20: dFA   +0.20 [-2.38, +2.40]  dSens +0.081 [+0.039, +0.129]
+   q - u    budget 0.30: dFA   -0.27 [-3.61, +2.35]  dSens +0.114 [+0.062, +0.181]
+   q - u    budget 0.50: dFA   +0.98 [-2.52, +4.37]  dSens +0.152 [+0.090, +0.235]
+   q - u    budget 0.70: dFA   +4.31 [+0.25, +8.57]  dSens +0.192 [+0.108, +0.309]
+art160:  budget      q FA    q sens     q8 FA   q8 sens    amp FA  amp sens      u FA    u sens
+           0.05     77.07     0.524     77.07     0.524     77.09     0.524     75.48     0.507
+           0.10     76.71     0.522     76.71     0.522     76.04     0.513     72.51     0.496
+           0.20     75.59     0.520     75.59     0.520     72.47     0.467     67.77     0.462
+           0.30     72.30     0.513     72.28     0.513     68.40     0.408     63.83     0.438
+           0.50     63.25     0.502     63.22     0.502     56.71     0.253     54.62     0.385
+           0.70     48.03     0.476     47.78     0.476     43.05     0.106     42.16     0.315
+   q - q8   budget 0.05: dFA   +0.00 [+0.00, +0.00]  dSens +0.000 [+0.000, +0.000]
+   q - q8   budget 0.10: dFA   +0.00 [+0.00, +0.00]  dSens +0.000 [+0.000, +0.000]
+   q - q8   budget 0.20: dFA   +0.00 [+0.00, +0.00]  dSens +0.000 [+0.000, +0.000]
+   q - q8   budget 0.30: dFA   +0.02 [-0.04, +0.07]  dSens +0.000 [+0.000, +0.000]
+   q - q8   budget 0.50: dFA   +0.03 [-0.09, +0.16]  dSens +0.000 [+0.000, +0.000]
+   q - q8   budget 0.70: dFA   +0.24 [+0.06, +0.47]  dSens +0.000 [+0.000, +0.000]
+   q - amp  budget 0.05: dFA   -0.02 [-0.43, +0.38]  dSens +0.000 [+0.000, +0.000]
+   q - amp  budget 0.10: dFA   +0.68 [+0.08, +1.24]  dSens +0.009 [-0.005, +0.041]
+   q - amp  budget 0.20: dFA   +3.12 [+1.96, +4.31]  dSens +0.053 [+0.017, +0.121]
+   q - amp  budget 0.30: dFA   +3.90 [+2.19, +5.68]  dSens +0.104 [+0.037, +0.219]
+   q - amp  budget 0.50: dFA   +6.54 [+4.57, +8.62]  dSens +0.249 [+0.137, +0.424]
+   q - amp  budget 0.70: dFA   +4.98 [+2.94, +7.29]  dSens +0.370 [+0.209, +0.571]
+   q - u    budget 0.05: dFA   +1.59 [+0.55, +2.55]  dSens +0.016 [+0.000, +0.036]
+   q - u    budget 0.10: dFA   +4.20 [+2.65, +5.64]  dSens +0.026 [+0.008, +0.047]
+   q - u    budget 0.20: dFA   +7.82 [+5.39, +10.21]  dSens +0.059 [+0.031, +0.101]
+   q - u    budget 0.30: dFA   +8.47 [+5.22, +11.39]  dSens +0.075 [+0.036, +0.127]
+   q - u    budget 0.50: dFA   +8.63 [+4.66, +12.61]  dSens +0.117 [+0.065, +0.192]
+   q - u    budget 0.70: dFA   +5.87 [+2.82, +8.85]  dSens +0.161 [+0.087, +0.273]
+heldout30:  budget      q FA    q sens     q8 FA   q8 sens    amp FA  amp sens
+              0.05    106.59     0.614    105.96     0.610    106.23     0.593
+              0.10    105.19     0.612    104.97     0.599    104.19     0.575
+              0.20    103.07     0.612    101.52     0.584     99.59     0.505
+              0.30    101.18     0.612     98.45     0.577     93.83     0.423
+              0.50     94.38     0.595     89.41     0.535     76.77     0.251
+              0.70     83.40     0.568     75.99     0.430     53.33     0.104
+   q - q8   budget 0.05: dFA   +0.64 [+0.29, +1.02]  dSens +0.004 [+0.000, +0.015]
+   q - q8   budget 0.10: dFA   +0.22 [-0.85, +1.14]  dSens +0.013 [+0.000, +0.034]
+   q - q8   budget 0.20: dFA   +1.55 [+0.54, +2.74]  dSens +0.027 [+0.005, +0.067]
+   q - q8   budget 0.30: dFA   +2.73 [+1.24, +4.37]  dSens +0.035 [+0.006, +0.085]
+   q - q8   budget 0.50: dFA   +4.96 [+2.54, +7.74]  dSens +0.060 [+0.015, +0.138]
+   q - q8   budget 0.70: dFA   +7.40 [+3.99, +11.51]  dSens +0.137 [+0.050, +0.288]
+   q - amp  budget 0.05: dFA   +0.37 [-0.47, +1.05]  dSens +0.020 [+0.003, +0.049]
+   q - amp  budget 0.10: dFA   +1.00 [-1.06, +2.67]  dSens +0.037 [+0.012, +0.083]
+   q - amp  budget 0.20: dFA   +3.48 [+0.04, +6.52]  dSens +0.106 [+0.048, +0.199]
+   q - amp  budget 0.30: dFA   +7.35 [+3.49, +11.68]  dSens +0.189 [+0.100, +0.336]
+   q - amp  budget 0.50: dFA  +17.61 [+10.80, +25.90]  dSens +0.344 [+0.208, +0.559]
+   q - amp  budget 0.70: dFA  +30.07 [+21.45, +39.23]  dSens +0.463 [+0.305, +0.681]

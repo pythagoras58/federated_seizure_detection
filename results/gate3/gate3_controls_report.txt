@@ -1,0 +1,27 @@
+Gate 3 controls (fisher; secondary, added after Gate 3 passed)
+
+cond    arm             sens  FA/24h mean  median
+art30   none           0.553        57.56   18.00
+art30   q              0.540        48.41   14.76
+art30   thr_matched    0.540        50.11   13.74
+art30   shuffled       0.537        51.77   15.96
+
+art160  none           0.524        77.47   28.11
+art160  q              0.471        43.23    8.27
+art160  thr_matched    0.478        49.45   18.85
+art160  shuffled       0.440        52.50   14.68
+
+clean   none           0.564        46.62   12.75
+clean   q              0.564        43.48   12.75
+clean   thr_matched    0.564        46.62   12.75
+clean   shuffled       0.557        43.64   12.68
+
+art30    q vs none        : FA/24h 48.41 vs 57.56, q lower in 21/22 patients, one-sided Wilcoxon p = 0.0000
+art30    q vs thr_matched : FA/24h 48.41 vs 50.11, q lower in 13/22 patients, one-sided Wilcoxon p = 0.1953
+art30    q vs shuffled    : FA/24h 48.41 vs 51.77, q lower in 17/22 patients, one-sided Wilcoxon p = 0.0002
+art160   q vs none        : FA/24h 43.23 vs 77.47, q lower in 22/22 patients, one-sided Wilcoxon p = 0.0000
+art160   q vs thr_matched : FA/24h 43.23 vs 49.45, q lower in 17/22 patients, one-sided Wilcoxon p = 0.0104
+art160   q vs shuffled    : FA/24h 43.23 vs 52.50, q lower in 20/22 patients, one-sided Wilcoxon p = 0.0000
+clean    q vs none        : FA/24h 43.48 vs 46.62, q lower in 12/22 patients, one-sided Wilcoxon p = 0.0011
+clean    q vs thr_matched : FA/24h 43.48 vs 46.62, q lower in 12/22 patients, one-sided Wilcoxon p = 0.0011
+clean    q vs shuffled    : FA/24h 43.48 vs 43.64, q lower in 10/22 patients, one-sided Wilcoxon p = 0.2105

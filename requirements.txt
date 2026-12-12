@@ -1,0 +1,8 @@
+# Versions used on the development PC (F:\tfei_env). Install torch with the CUDA build
+# that matches the machine, e.g. pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu126
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
+mne==1.13.2
+pyEDFlib==0.1.42
+torch==2.14.1

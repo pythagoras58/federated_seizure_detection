@@ -1,0 +1,30 @@
+\begin{table*}[t]
+\centering
+\caption{Event-level performance of B6 on the 22 test patients (6 folds $\times$ 3 seeds). Sensitivity is pooled over seizures; false alarms (FA) per 24\,h are averaged over seeds per patient. The last two columns compare quality gating against each row (one-sided Wilcoxon, per patient).}
+\label{tab:gate3}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccccc}
+\toprule
+ & & & \multicolumn{2}{c}{FA/24\,h} & \multicolumn{2}{c}{Quality gating fewer FA} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Test data & Detector & Sens. & mean & median & patients & $p$ \\
+\midrule
+Clean & No gating & 0.564 & 46.6 & 12.8 & 12/22 & 0.001 \\
+ & Quality gating & \textbf{0.564} & \textbf{43.5} & \textbf{12.8} & -- & -- \\
+ & Raised threshold$^\dagger$ & 0.564 & 46.6 & 12.8 & 12/22 & 0.001 \\
+ & Shuffled gate$^\ddagger$ & 0.557 & 43.6 & 12.7 & 10/22 & 0.210 \\
+\midrule
+$\sim$26\% corrupted & No gating & 0.553 & 57.6 & 18.0 & 21/22 & $<$0.001 \\
+ & Quality gating & \textbf{0.540} & \textbf{48.4} & \textbf{14.8} & -- & -- \\
+ & Raised threshold$^\dagger$ & 0.540 & 50.1 & 13.7 & 13/22 & 0.195 \\
+ & Shuffled gate$^\ddagger$ & 0.537 & 51.8 & 16.0 & 17/22 & $<$0.001 \\
+\midrule
+$\sim$80\% corrupted & No gating & 0.524 & 77.5 & 28.1 & 22/22 & $<$0.001 \\
+ & Quality gating & \textbf{0.471} & \textbf{43.2} & \textbf{8.3} & -- & -- \\
+ & Raised threshold$^\dagger$ & 0.478 & 49.5 & 18.9 & 17/22 & 0.010 \\
+ & Shuffled gate$^\ddagger$ & 0.440 & 52.5 & 14.7 & 20/22 & $<$0.001 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\par\footnotesize{Thresholds and the quality cut-off are set per run on validation patients (clean). Quality gating vs no gating on $\sim$26\% corrupted data is the pre-specified primary test; all other comparisons are secondary. $^\dagger$Ungated detector with the threshold raised until its test sensitivity matches quality gating (uses test labels, favouring this baseline). $^\ddagger$Quality-gate mask circularly shifted within each recording (20 draws): same suppressed fraction, misaligned with low-quality segments. On clean data no raise was needed, so that row equals no gating.}
+\end{table*}
